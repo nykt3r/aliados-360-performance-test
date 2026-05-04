@@ -5,7 +5,11 @@
   "main": "index.js",
   "scripts": {
     "smoke:health": "k6 run scenarios/smoke/health/getHealth.smoke.js",
-    "smoke:partners": "k6 run scenarios/smoke/partners/index.smoke.js"
+    "smoke:partners": "k6 run scenarios/smoke/partners/index.smoke.js",
+    "load:health": "k6 run scenarios/load/health/getHealth.load.js",
+    "load:partners": "k6 run scenarios/load/partners/index.load.js",
+    "stress:health": "k6 run scenarios/stress/health/getHealth.stress.js",
+    "stress:partners": "k6 run scenarios/stress/partners/index.stress.js"
   },
   "keywords": [],
   "author": "",
