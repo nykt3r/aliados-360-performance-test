@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "smoke:health": "k6 run scenarios/smoke/health/getHealth.smoke.js",
+    "smoke:users": "k6 run scenarios/smoke/users/index.smoke.js",
     "smoke:partners": "k6 run scenarios/smoke/partners/index.smoke.js",
     "load:health": "k6 run scenarios/load/health/getHealth.load.js",
     "load:partners": "k6 run scenarios/load/partners/index.load.js",

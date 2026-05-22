@@ -1,43 +1,50 @@
-import { sleep, group } from 'k6';
-import { baseThresholds } from '../../../config/base.config.js';
-import { getAllPartnersSmoke } from './getAllPartners.smoke.js';
-import { getPartnerByIdSmoke } from './getPartnerById.smoke.js';
-import { createPartnerSmoke } from './createPartner.smoke.js';
-import { updatePartnerSmoke } from './updatePartner.smoke.js';
+import { sleep, group } from "k6";
+import { baseThresholds } from "../../../config/base.config.js";
+import { getAccessToken } from "../../../helpers/auth.helper.js";
+import { getAllPartnersSmoke } from "./getAllPartners.smoke.js";
+import { getPartnerByIdSmoke } from "./getPartnerById.smoke.js";
+import { createPartnerSmoke } from "./createPartner.smoke.js";
+import { updatePartnerSmoke } from "./updatePartner.smoke.js";
 
 export const options = {
-    vus: 1,
-    iterations: 1,
-    thresholds: baseThresholds,
+  vus: 1,
+  iterations: 1,
+  thresholds: baseThresholds,
 
-    tags: {
-        service: 'partners',
-        type: 'smoke',
-    },
+  tags: {
+    service: "partners",
+    type: "smoke",
+  },
 };
 
-export default function () {
-    group('GET ALL PARTNERS SMOKE', () => {
-        getAllPartnersSmoke();
-    });
+export function setup() {
+  const token = getAccessToken();
 
-    sleep(1);
+  return { token };
+}
 
-    group('GET PARTNER BY ID SMOKE', () => {
-        getPartnerByIdSmoke();
-    });
+export default function (data) {
+  group("GET ALL PARTNERS SMOKE", () => {
+    getAllPartnersSmoke();
+  });
 
-    sleep(1);
+  sleep(1);
 
-    group('CREATE PARTNER SMOKE', () => {
-        createPartnerSmoke();
-    });
+  group("GET PARTNER BY ID SMOKE", () => {
+    getPartnerByIdSmoke();
+  });
 
-    sleep(1);
+  sleep(1);
 
-    group('UPDATE PARTNER SMOKE', () => {
-        updatePartnerSmoke();
-    });
+  group("CREATE PARTNER SMOKE", () => {
+    createPartnerSmoke(data.token);
+  });
 
-    sleep(1);
+  sleep(1);
+
+  group("UPDATE PARTNER SMOKE", () => {
+    updatePartnerSmoke(data.token);
+  });
+
+  sleep(1);
 }

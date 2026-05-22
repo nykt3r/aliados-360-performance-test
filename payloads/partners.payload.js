@@ -1,15 +1,15 @@
 export const partnerNames = {
-  default: "Aliados 360",
+  default: "Aliados 360 Test",
   updated: "Aliados 360 Updated",
-  another: "Partner Secundario",
+  another: "Another Partner Test",
 };
 
 export const getPartnerByIdPayload = {
   existingPartner: {
-    id: "1a2b3c4d-0001",
-    expectedName: "Tech Solutions S.A.S", 
+    id: "11111111-1111-1111-1111-111111111111",
+    expectedName: "Microsoft",
   },
-  nonExistingId: "no-exists-999999"
+  nonExistingId: "11111111-1111-1111-1111-111111111110",
 };
 
 export const createPartnerPayload = {
@@ -27,16 +27,16 @@ export const createPartnerPayload = {
       name: "   ",
     },
     nullName: {
-      name: null
+      name: null,
     },
     undefinedName: {
-      name: undefined
+      name: undefined,
     },
   },
 };
 
 export const updatePartnerPayload = {
-  targetId: "1a2b3c4d-0002",
+  targetId: "22222222-2222-2222-2222-222222222222",
   validRequests: {
     updateName: {
       name: partnerNames.updated,
@@ -52,7 +52,7 @@ export const updatePartnerPayload = {
   },
   invalidRequests: {
     invalidId: "non-existing-id-999999",
-    nonExistingId: "1a2b3c4d-9999",
+    nonExistingId: "22222222-2222-2222-2222-222222222220",
     emptyName: {
       name: "",
     },
@@ -63,10 +63,10 @@ export const updatePartnerPayload = {
       name: "ab",
     },
     invalidNameType: {
-      name: 123
+      name: 123,
     },
     invalidActiveType: {
-      active: "true"
+      active: "true",
     },
   },
-}
+};

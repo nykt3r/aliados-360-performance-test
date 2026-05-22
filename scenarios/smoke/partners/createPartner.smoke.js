@@ -1,21 +1,17 @@
-import { check } from 'k6';
-import { createPartner } from '../../../services/partners.service.js';
-import { createPartnerPayload } from '../../../data/partners.payload.js'
+import { check } from "k6";
+import { createPartner } from "../../../services/partners.service.js";
+import { createPartnerPayload } from "../../../payloads/partners.payload.js";
 
-export function createPartnerSmoke() {
-    const payload = createPartnerPayload.validRequest;
-    const response = createPartner(payload);
-    
-    check(response, {
-        'CREATE PARTNER - status is 201': (r) => 
-            r.status === 201,
+export function createPartnerSmoke(token) {
+  const payload = createPartnerPayload.validRequest;
+  const response = createPartner(payload, token);
+  const body = JSON.parse(response.body);
 
-        'CREATE PARTNER - response time < 1000ms': (r) =>
-            r.timings.duration < 1000,
+  check(response, {
+    "CREATE PARTNER - status is 201": (r) => r.status === 201,
 
-        'CREATE PARTNER - returns id': (r) => {
-            const body = JSON.parse(r.body);
-            return body.id !== undefined;
-        },
-    });
+    "CREATE PARTNER - response time < 1000ms": (r) => r.timings.duration < 1000,
+
+    "CREATE PARTNER - returns id": () => body.id !== undefined,
+  });
 }
