@@ -19,7 +19,7 @@ export function buildRegisterUserPayload() {
 
   return {
     name: "Testing Manager",
-    email: `manager-${timestamp}@mail.com`,
+    email: `manager${Math.floor(Math.random() * 99)}-${timestamp}@mail.com`,
     password: "Testingpassword0",
     role: "MANAGER",
   };

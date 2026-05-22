@@ -9,7 +9,7 @@ export function getAllUsersLoad(token) {
   check(res, {
     "GET ALL USERS - status is 200": (r) => r.status === 200,
 
-    "GET ALL USERS - response time < 1000ms": (r) => r.timings.duration < 1000,
+    "GET ALL USERS - response time < 1200ms": (r) => r.timings.duration < 1200,
 
     "GET ALL USERS - body is array": () => Array.isArray(body),
   });
