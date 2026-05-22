@@ -1,11 +1,11 @@
 import { check } from 'k6';
 import { updatePartner } from '../../../services/partners.service.js';
-import { updatePartnerPayload } from '../../../data/partners.payload.js'
+import { updatePartnerPayload } from '../../../payloads/partners.payload.js'
 
-export function updatePartnerLoad() {
+export function updatePartnerLoad(token) {
     const id = updatePartnerPayload.targetId;
     const payload = updatePartnerPayload.validRequests.updateName;
-    const res = updatePartner(id, payload);
+    const res = updatePartner(id, payload, token);
 
     check(res, {
         'UPDATE PARTNER - status is 200': (r) =>

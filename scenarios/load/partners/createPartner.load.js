@@ -1,10 +1,10 @@
 import { check } from 'k6';
 import { createPartner } from '../../../services/partners.service.js';
-import { createPartnerPayload } from '../../../data/partners.payload.js'
+import { createPartnerPayload } from '../../../payloads/partners.payload.js'
 
-export function createPartnerLoad() {
+export function createPartnerLoad(token) {
     const payload = createPartnerPayload.validRequest;
-    const res = createPartner(payload);
+    const res = createPartner(payload, token);
 
     check(res, {
         'CREATE PARTNER - status is 201': (r) => 

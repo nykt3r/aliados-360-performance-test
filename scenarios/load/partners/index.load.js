@@ -1,5 +1,6 @@
-import { sleep, check } from 'k6';
+import { sleep } from 'k6';
 import { baseThresholds } from '../../../config/base.config.js';
+import { getAccessToken } from '../../../helpers/auth.helper.js';
 import { getAllPartnersLoad } from './getAllPartners.load.js';
 import { getPartnerByIdLoad } from './getPartnerById.load.js';
 import { createPartnerLoad } from './createPartner.load.js';
@@ -25,7 +26,12 @@ export const options = {
     },
 };
 
-export default function () {
+export function setup() {
+    const token = getAccessToken();
+    return { token };
+}
+
+export default function (data) {
     const rand = Math.random();
 
     // 🔵 70% GET ALL
@@ -40,12 +46,12 @@ export default function () {
 
     // 🟡 10% CREATE
     else if (rand < 0.95) {
-        createPartnerLoad();
+        createPartnerLoad(data.token);
     }
 
     // 🔴 5% UPDATE
     else {
-        updatePartnerLoad();
+        updatePartnerLoad(data.token);
     }
 
     sleep(Math.random() * 1);

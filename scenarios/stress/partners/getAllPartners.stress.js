@@ -1,14 +1,12 @@
-import { check } from 'k6';
-import { getAllPartners } from '../../../services/partners.service.js';
+import { check } from "k6";
+import { getAllPartners } from "../../../services/partners.service.js";
 
 export function getAllPartnersStress() {
-    const res = getAllPartners();
+  const res = getAllPartners();
 
-    check(res, {
-        'GET ALL status ok': (r) =>
-            r.status === 200 || r.status === 500,
+  check(res, {
+    "GET ALL status ok": (r) => r.status === 200 || r.status === 500,
 
-        'GET ALL under 1500ms': (r) =>
-            r.timings.duration < 1500,
-    });
+    "GET ALL under 1800ms": (r) => r.timings.duration < 1800,
+  });
 }

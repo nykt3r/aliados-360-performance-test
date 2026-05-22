@@ -1,6 +1,6 @@
 import { check } from 'k6';
 import { getPartnerById } from '../../../services/partners.service.js';
-import { getPartnerByIdPayload } from '../../../data/partners.payload.js'
+import { getPartnerByIdPayload } from '../../../payloads/partners.payload.js'
 
 export function getPartnerByIdLoad() {
     const payload = getPartnerByIdPayload.existingPartner.id;
